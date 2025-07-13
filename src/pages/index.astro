@@ -1,6 +1,52 @@
 ---
+import "./GlobalStyle.css"
+
+const waterQualityParameters = [
+	{
+		id: "turbidity",
+		title: "Turbidez",
+		value: "1.2",
+		units: "NTU",
+		max: "20",
+		min: "0",
+	},
+	{
+		id: "ph",
+		title: "pH",
+		value: "7.0",
+		units: "",
+		max: "14",
+		min: "0",
+	},
+	{
+		id: "tds",
+		title: "Sólidos Totales Disueltos",
+		value: "150",
+		units: "ppm",
+		max: "1000",
+		min: "0",
+	},
+	{
+		id: "ec",
+		title: "Conductividad Eléctrica",
+		value: "300",
+		units: "µS/cm",
+		max: "2000",
+		min: "0",
+	},
+	{
+		id: "temperature",
+		title: "Temperatura",
+		value: "25",
+		units: "°C",
+		max: "100",
+		min: "0",
+	}
+]
 
 ---
+
+
 
 <html lang="en">
 	<head>
@@ -8,9 +54,98 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Filtro Smart</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<div>
+			<h1 id="title">Filtro Smart</h1>
+			<h5 id="subtitle">Monitoreo y control de tu filtro de agua inteligente</h5>
+		</div>
+		<main>
+			<div>
+				<section class="card" id="water-quality-sense">
+					<h2 class="card-title">Calidad del agua</h2>
+					{
+						waterQualityParameters.map((param) => (
+							<section class="card-indicators">
+								<hgroup class="card-indicator-title">
+									<h3 class="card-subtitle">{param.title}</h3>
+									<p class="kpi-value">{param.value} <span class="kpi-units">{param.units}</span></p>
+								</hgroup>
+								<div class="card-indicator-bar">
+									<div class="card-indicator-bar-value"></div>
+								</div>
+								<p class="card-indicator-values">
+									<span class="max-min-value">{param.max}</span>
+									<span class="max-min-value">{param.min}</span>
+								</p>
+							</section>
+						))
+					}
+				</section>
+				<section class="card" id="water-quality-control">
+					<h2 class="card-title">Control del Filtro</h2>
+					<section class="card-control">
+						<h3 class="card-subtitle">Electroválvula</h3>
+						<label for="ev-switch" class="switch">
+							<input type="checkbox" name="ev-switch" id="ev-switch">
+							<span class="slider round"></span>
+						</label>
+					</section>
+				</section>
+			</div>
+			<div>
+				<div class="tank-status">
+					<section class="card" id="flow-water-sense">
+						<h2 class="card-title">Flujo de Agua</h2>
+						<section class="card-flow-value">
+							<svg fill="#2e51ff" width="48px" height="48px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="#2e51ff"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M5.3,11.214A6.791,6.791,0,0,0,10.792,22h2.416A6.791,6.791,0,0,0,18.7,11.214L12,2Zm5.946,8.036a5.24,5.24,0,0,1-4.631-2.779,1,1,0,1,1,1.766-.942,3.239,3.239,0,0,0,2.865,1.721,1,1,0,0,1,0,2Z"></path></g></svg>
+							<p class="kpi-value">5.8 <span class="kpi-units">L/min</span></p>
+						</section>
+					</section>
+
+					<section class="card" id="flow-water-sense">
+						<h2 class="card-title">Nivel de agua</h2>
+						<section class="card-flow-value">
+							<svg width="32" height="48" viewBox="0 0 52 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<path d="M47.4054 2H4.59459C3.90647 2 3.24652 2.36448 2.75994 3.01325C2.27336 3.66203 2 4.54195 2 5.45946V62.5405C2 63.458 2.27336 64.338 2.75994 64.9868C3.24652 65.6355 3.90647 66 4.59459 66H47.4054C48.0935 66 48.7535 65.6355 49.2401 64.9868C49.7266 64.338 50 63.458 50 62.5405V5.45946C50 4.54195 49.7266 3.66203 49.2401 3.01325C48.7535 2.36448 48.0935 2 47.4054 2Z" fill="url(#paint0_linear_52_1335)" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+								<path d="M21 38.3C23.2 38.3 25 36.47 25 34.25C25 33.09 24.43 31.99 23.29 31.06C22.15 30.13 21.29 28.75 21 27.3C20.71 28.75 19.86 30.14 18.71 31.06C17.56 31.98 17 33.1 17 34.25C17 36.47 18.8 38.3 21 38.3Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+								<path d="M26.56 28.6C27.2477 27.5011 27.7353 26.289 28 25.02C28.5 27.52 30 29.92 32 31.52C34 33.12 35 35.02 35 37.02C35.0057 38.4023 34.6008 39.7552 33.8368 40.9071C33.0727 42.059 31.9838 42.9582 30.7081 43.4905C29.4324 44.0228 28.0274 44.1644 26.6711 43.8973C25.3149 43.6302 24.0685 42.9663 23.09 41.99" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+								<defs>
+								<linearGradient id="paint0_linear_52_1335" x1="26" y1="2" x2="26" y2="66" gradientUnits="userSpaceOnUse">
+								<stop stop-opacity="0"/>
+								<stop offset="0.879808" stop-color="#3B82F6"/>
+								</linearGradient>
+								</defs>
+								</svg>
+							<p class="kpi-value">100 <span class="kpi-units">%</span></p>
+						</section>
+					</section>
+				</div>
+
+			</div>
+
+		</main>
 	</body>
 </html>
+
+<script>
+	
+	import * as Ably from 'ably';
+	async function getStarted() {
+		const realtimeClient = new Ably.Realtime({ key: '_d9YUA.twL7Rg:uiSnoYAkksARgB84-UFwGP-5PpQggmdlRYzYeQMHBjk', clientId: 'my-first-client' });
+
+		await realtimeClient.connection.once('connected');
+		console.log(`Made my first connection!`);
+
+		const channel = realtimeClient.channels.get('/data/random');
+		const decoder = new TextDecoder();
+
+		await channel.subscribe((message) => {
+			console.log(`Received message: ${decoder.decode(message.data)}`);
+		});
+	};
+
+	getStarted();
+
+</script>

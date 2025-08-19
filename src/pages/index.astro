@@ -1,49 +1,6 @@
 ---
 import "./GlobalStyle.css"
 
-const waterQualityParameters = [
-	{
-		id: "turbidity",
-		title: "Turbidez",
-		value: "1.2",
-		units: "NTU",
-		max: "20",
-		min: "0",
-	},
-	{
-		id: "ph",
-		title: "pH",
-		value: "7.0",
-		units: "",
-		max: "14",
-		min: "0",
-	},
-	{
-		id: "tds",
-		title: "Sólidos Totales Disueltos",
-		value: "150",
-		units: "ppm",
-		max: "1000",
-		min: "0",
-	},
-	{
-		id: "ec",
-		title: "Conductividad Eléctrica",
-		value: "300",
-		units: "µS/cm",
-		max: "2000",
-		min: "0",
-	},
-	{
-		id: "temperature",
-		title: "Temperatura",
-		value: "25",
-		units: "°C",
-		max: "100",
-		min: "0",
-	}
-]
-
 ---
 
 
@@ -65,8 +22,8 @@ const waterQualityParameters = [
 	
 	import * as Ably from 'ably';
 	async function getStarted() {
-		const realtimeClient = new Ably.Realtime({ key: import.meta.env.ABLY_KEY, clientId: import.meta.env.ABLY_CLIENT_ID});
-
+		const realtimeClient = new Ably.Realtime({ key: import.meta.env.PUBLIC_ABLY_KEY, clientId: import.meta.env.PUBLIC_ABLY_CLIENT_ID});
+		
 		await realtimeClient.connection.once('connected');
 		console.log(`Made my first connection!`);
 
